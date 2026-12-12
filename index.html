@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INstore Scan Web</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <section class="auth-screen" id="authScreen">
+        <form class="auth-card" id="loginForm">
+            <div class="auth-logo">IN</div>
+            <p class="eyebrow">OPERATIONS · LOGISTICS SYSTEM</p>
+            <h1>INstore Scan</h1>
+            <p class="auth-description">Masuk menggunakan akun bersama Web Scanner.</p>
+            <label for="loginEmail">Email akun</label>
+            <input type="email" id="loginEmail" autocomplete="username" placeholder="Email login" required>
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Password" required>
+            <button type="submit" id="loginButton">MASUK</button>
+            <p class="auth-message" id="authMessage" role="alert"></p>
+        </form>
+    </section>
+
+    <div class="app-container" id="appContainer" hidden>
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-logo">IN</div>
+                <div class="brand-info">
+                    <h1>INstore Scan</h1>
+                    <p>OPERATIONS · LOGISTICS SYSTEM</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="cloud-status">
+                    <span class="cloud-icon">☁</span>
+                    <div><strong>Cloud Data</strong><span id="cloudStatusText">Connecting...</span></div>
+                    <span class="status-dot" id="cloudStatusDot"></span>
+                </div>
+                <button class="logout-button" id="logoutButton" type="button">Keluar</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">INVENTORY & SHIPPING CONTROL</p>
+                    <h2>Shipment Scanner</h2>
+                    <p class="subtitle">Scan dan kelola nomor resi pengiriman dengan mudah.</p>
+                </div>
+                <div class="date-display" id="currentDate"></div>
+            </section>
+
+            <section class="session-bar">
+                <div><span class="session-label">SESI WEB AKTIF</span><strong id="sessionDisplay">Sesi 1</strong></div>
+                <button type="button" id="endSessionButton">Akhiri Sesi</button>
+            </section>
+
+            <section class="operator-card">
+                <div class="section-heading">
+                    <div><h3>Operator</h3><p>Pilih nama operator sebelum memulai scan.</p></div>
+                    <span class="step-label">STEP 01</span>
+                </div>
+                <div class="operator-options">
+                    <button class="operator-btn" data-operator="Faisal" type="button"><span class="avatar">F</span><span>Faisal</span></button>
+                    <button class="operator-btn" data-operator="Ali" type="button"><span class="avatar">A</span><span>Ali</span></button>
+                    <button class="operator-btn" data-operator="Nadila" type="button"><span class="avatar">N</span><span>Nadila</span></button>
+                </div>
+                <p class="operator-message" id="operatorMessage">Belum ada operator yang dipilih.</p>
+            </section>
+
+            <section class="scanner-card">
+                <div class="section-heading">
+                    <div><h3>Scan AWB</h3><p>Gunakan scanner Bluetooth atau input manual.</p></div>
+                    <span class="step-label">STEP 02</span>
+                </div>
+                <div class="scanner-input-wrapper">
+                    <span class="scan-icon">⌕</span>
+                    <input type="text" id="awbInput" placeholder="Scan atau masukkan nomor resi..." autocomplete="off" disabled>
+                    <button id="scanButton" type="button" disabled>SCAN</button>
+                </div>
+                <p class="scanner-hint" id="scannerHint">Pilih operator terlebih dahulu untuk mengaktifkan scanner.</p>
+                <div id="scanResult" class="scan-result hidden"></div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card total-card"><p>Total Scan Valid</p><h2 id="totalScan">0</h2><span>Total resi pada sesi ini</span></div>
+                <div class="stat-card"><p>SPX</p><h2 id="countSPX">0</h2><span>Resi valid</span></div>
+                <div class="stat-card"><p>J&T</p><h2 id="countJT">0</h2><span>Resi valid</span></div>
+                <div class="stat-card"><p>J&T CARGO</p><h2 id="countJTCargo">0</h2><span>Resi valid</span></div>
+                <div class="stat-card"><p>JNE</p><h2 id="countJNE">0</h2><span>Resi valid</span></div>
+                <div class="stat-card"><p>LEX</p><h2 id="countLEX">0</h2><span>Resi valid</span></div>
+            </section>
+
+            <section class="history-card">
+                <div class="section-heading">
+                    <div><h3>Riwayat Scan</h3><p>Riwayat Web Scanner pada sesi aktif.</p></div>
+                    <span class="history-count" id="historyCount">0 data</span>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>NO</th><th>NOMOR RESI</th><th>EKSPEDISI</th><th>OPERATOR</th><th>STATUS</th><th>WAKTU</th></tr></thead>
+                        <tbody id="historyBody"><tr><td colspan="6" class="empty-state">Belum ada aktivitas scan.</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <footer>INstore Scan Web · Shipping Management System</footer>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
